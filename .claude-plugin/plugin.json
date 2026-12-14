@@ -1,0 +1,10 @@
+{
+  "name": "promotional-video",
+  "description": "Direct a short promotional, pitch or demo video of a web app: script, TTS voice-over, scripted browser footage, HTML overlay graphics, music and an ffmpeg edit.",
+  "version": "1.0.0",
+  "author": { "name": "Derek Gray", "url": "https://github.com/derekwsgray" },
+  "homepage": "https://github.com/derekwsgray/promotional-video",
+  "repository": "https://github.com/derekwsgray/promotional-video",
+  "license": "MIT",
+  "keywords": ["video", "promo", "demo", "ffmpeg", "tts", "playwright", "skill"]
+}

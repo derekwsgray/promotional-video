@@ -1,0 +1,92 @@
+{
+ "out": "../export/cut.mp4",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 30,
+ "lufs": -14,
+ "end": 56.5,
+ "vo": [
+  {
+   "file": "../vo/locked/beat1.wav",
+   "at": 0.3
+  },
+  {
+   "file": "../vo/locked/beat2.wav",
+   "at": 7.175
+  },
+  {
+   "file": "../vo/locked/beat3.wav",
+   "at": 12.0
+  },
+  {
+   "file": "../vo/locked/beat4.wav",
+   "at": 22.8
+  },
+  {
+   "file": "../vo/locked/beat5.wav",
+   "at": 36.29
+  },
+  {
+   "file": "../vo/locked/beat6.wav",
+   "at": 48.62
+  }
+ ],
+ "segments": [
+  {
+   "src": "../graphics/out/pushin.mp4",
+   "in": 0,
+   "out": 7.0,
+   "hold": 7.175
+  },
+  {
+   "src": "../capture-out/A-hero-*.mp4",
+   "in": 0,
+   "out": 2.41,
+   "speed": 0.5
+  },
+  {
+   "src": "../capture-out/B-feature-*.mp4",
+   "in": 2.41,
+   "out": 26.0,
+   "speed": 4
+  },
+  {
+   "src": "../capture-out/C-result-*.mp4",
+   "in": 2.0,
+   "out": 3.89,
+   "crop": [
+    2880,
+    1620,
+    120,
+    230
+   ]
+  },
+  {
+   "src": "../graphics/out/endcard.mp4",
+   "in": 0,
+   "out": 6.0,
+   "hold": 7.88
+  }
+ ],
+ "overlays": [
+  {
+   "file": "../graphics/out/quote.mov",
+   "at": 7.3
+  },
+  {
+   "file": "../graphics/out/badge-sped-up.mov",
+   "at": 29.4
+  }
+ ],
+ "sfx": [
+  {
+   "at": 19.3
+  }
+ ],
+ "music": {
+  "file": "music.wav",
+  "gain": 0.107
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "beats": [
+    "Replace these with the locked script, one string per beat.",
+    "Ellipses read as a dramatic pause... use them for the punchline."
+  ],
+  "voices": { "af_heart": "a", "am_michael": "a", "bm_george": "b" },
+  "speed": 1.0,
+  "gap": 0.45,
+  "lexicon": {}
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- End card: logo, the closing line (with one phrase in the gradient), a sub-line, chips, a footer. Opaque.
+       ?logo=assets/logo-white.svg
+       &line=Give the table *the love it deserves*     (*…* marks the gradient phrase)
+       &sub=…and the easy guided-agent workflows to show it off.
+       &chips=Pack one|Pack two|Analytic
+       &foot=Hackathon 2026
+       &dur=6 -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .logo { width: 560px; opacity: 0; animation: pop 0.9s var(--out) 0.2s forwards; }
+  .line { margin-top: 64px; font-size: 64px; font-weight: 800; line-height: 1.1; max-width: 1600px; opacity: 0; animation: rise 0.8s var(--out) 0.9s forwards; }
+  .sub { margin-top: 18px; font-size: 38px; font-weight: 600; color: var(--muted); opacity: 0; animation: rise 0.8s var(--out) 1.6s forwards; }
+  .chips { margin-top: 70px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; max-width: 1500px; }
+  .chips span { font-size: 22px; font-weight: 700; padding: 10px 20px; border-radius: 999px; background: rgba(167,139,250,0.12);
+    border: 1px solid rgba(167,139,250,0.45); opacity: 0; animation: rise 0.6s var(--out) forwards; }
+  .foot { position: absolute; bottom: 56px; width: 100%; text-align: center; font-size: 24px; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--muted); opacity: 0; animation: fade-in 0.8s ease 3.4s forwards; }
+</style></head>
+<body class="dark">
+  <div class="wrap"><img class="logo" id="logo"><div class="line" id="line"></div><div class="sub" id="sub"></div><div class="chips" id="chips"></div></div>
+  <div class="foot" id="foot"></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  document.body.dataset.duration = q.get('dur') || 6;
+  const logo = document.getElementById('logo');
+  if (q.get('logo')) logo.src = q.get('logo'); else logo.remove();
+  document.getElementById('line').innerHTML = esc(q.get('line')).replace(/\*(.+?)\*/g, '<span class="grad">$1</span>');
+  document.getElementById('sub').textContent = q.get('sub') || '';
+  document.getElementById('chips').innerHTML = (q.get('chips') || '').split('|').filter(Boolean)
+    .map((c, i) => `<span style="animation-delay:${(2.3 + i * 0.15).toFixed(2)}s">${esc(c)}</span>`).join('');
+  document.getElementById('foot').textContent = q.get('foot') || '';
+</script>
+</body></html>

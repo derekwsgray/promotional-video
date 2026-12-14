@@ -1,0 +1,13 @@
+[project]
+name = "promo-vo"
+version = "0.1.0"
+requires-python = ">=3.10,<3.13"
+dependencies = ["kokoro>=0.9.4", "misaki[en]>=0.9.4", "soundfile", "torch"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

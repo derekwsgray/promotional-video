@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- Transparent overlays laid over footage, rendered to .mov with alpha. Pick one with ?kind=… :
+       quote     &text=…&by=…                       the quote types on word by word, then the attribution
+       image     &src=assets/x.png&tag=…&w=1200     a screenshot slides in top right (Slack, email, review)
+       callouts  &items=WHAT:Merchant|WHY:Purpose   a row of labelled cards, one after another
+       badge     &text=Sped up                       a small pill, top right
+       super     &text=…&sub=…                       a lower-third title
+     &dur=… sets the length (each kind has a default). Every kind fades in and out by itself.
+     Render: node render.mjs "overlay.html?kind=super&text=Hello&dur=4" out/super-hello.mov -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .k { display: none; position: absolute; }
+  body[data-kind=quote] .quote, body[data-kind=image] .image, body[data-kind=badge] .badge,
+  body[data-kind=super] .super { display: block; }
+  body[data-kind=callouts] .callouts { display: flex; }
+  .life { position: absolute; inset: 0; animation: fade-out 0.5s ease forwards; animation-delay: calc(var(--dur) * 1s - 0.5s); }
+  .bar { position: absolute; left: 0; top: 24px; bottom: 24px; width: 6px; border-radius: 3px; background: var(--grad); }
+
+  .quote { left: 96px; bottom: 96px; max-width: 1100px; padding: 40px 48px; animation: rise 0.7s var(--out) both; }
+  .quote .q { font-size: 52px; font-weight: 800; line-height: 1.14; }
+  .quote .q span { opacity: 0; animation: fade-in 0.05s linear forwards; }
+  .quote .who { margin-top: 22px; font-size: 26px; font-weight: 600; color: var(--muted); opacity: 0; animation: fade-in 0.6s ease forwards; }
+
+  .image { right: 80px; top: 120px; padding: 18px; animation: slide 0.7s var(--out) both; }
+  @keyframes slide { from { opacity: 0; transform: translateX(80px); } to { opacity: 1; transform: none; } }
+  .image img { display: block; border-radius: 12px; background: #fff; }
+  .image .tag { position: absolute; left: 30px; top: -30px; background: var(--navy); }
+  .image .tag:empty { display: none; }
+
+  .callouts { position: absolute; left: 50%; bottom: 72px; transform: translateX(-50%); gap: 18px; }
+  .co { width: 400px; padding: 24px 28px; opacity: 0; animation: rise 0.55s var(--out) forwards; }
+  .co h3 { margin: 0; font-size: 44px; font-weight: 900; letter-spacing: 0.02em; }
+  .co p { margin: 8px 0 0; font-size: 25px; font-weight: 600; color: var(--muted); }
+  .co .u { height: 5px; width: 64px; border-radius: 3px; background: var(--grad); margin-bottom: 14px; }
+
+  .badge { right: 72px; top: 150px; animation: pop 0.5s var(--out) both; }
+  .badge .pill { font-size: 28px; background: var(--navy); }
+
+  .super { left: 96px; bottom: 96px; padding: 26px 40px 28px; animation: rise 0.6s var(--out) both; }
+  .super .t { font-size: 50px; font-weight: 800; }
+  .super .s { margin-top: 6px; font-size: 28px; font-weight: 600; color: var(--muted); }
+  .super .s:empty { display: none; }
+</style></head>
+<body>
+<div class="life">
+  <div class="k quote glass"><div class="bar"></div><div class="q" id="q"></div><div class="who" id="who"></div></div>
+  <div class="k image glass"><span class="pill tag" id="tag"></span><img id="img"></div>
+  <div class="k callouts" id="callouts"></div>
+  <div class="k badge"><span class="pill" id="badge"></span></div>
+  <div class="k super glass"><div class="bar"></div><div class="t" id="t"></div><div class="s" id="s"></div></div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const kind = q.get('kind') || 'super';
+  const defaults = { quote: 5.5, image: 4, callouts: 5, badge: 3, super: 4 };
+  const dur = Number(q.get('dur') || defaults[kind]);
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  document.body.dataset.kind = kind;
+  document.body.dataset.duration = dur;
+  document.body.style.setProperty('--dur', dur);
+
+  const words = (q.get('text') || '').split(' ');
+  document.getElementById('q').innerHTML = words
+    .map((w, i) => `<span style="animation-delay:${(0.5 + i * 0.16).toFixed(2)}s">${esc(w)}</span>`).join(' ');
+  const who = document.getElementById('who');
+  who.textContent = q.get('by') ? `— ${q.get('by')}` : '';
+  who.style.animationDelay = `${0.5 + words.length * 0.16 + 0.3}s`;
+
+  const img = document.getElementById('img');
+  if (q.get('src')) img.src = q.get('src');
+  img.style.width = `${q.get('w') || 1200}px`;
+  document.getElementById('tag').textContent = q.get('tag') || '';
+
+  document.getElementById('callouts').innerHTML = (q.get('items') || '')
+    .split('|').filter(Boolean)
+    .map((it, i) => {
+      const [h, p = ''] = it.split(':');
+      return `<div class="co glass" style="animation-delay:${0.1 + i * 0.5}s"><div class="u"></div><h3 class="grad">${esc(h)}</h3><p>${esc(p)}</p></div>`;
+    }).join('');
+
+  document.getElementById('badge').textContent = q.get('text') || '';
+  document.getElementById('t').textContent = q.get('text') || '';
+  document.getElementById('s').textContent = q.get('sub') || '';
+</script>
+</body></html>

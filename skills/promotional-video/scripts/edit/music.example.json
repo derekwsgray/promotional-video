@@ -1,0 +1,77 @@
+{
+ "out": "music.wav",
+ "end": 56.5,
+ "bpm": 120,
+ "key": "A",
+ "seed": 7,
+ "sections": [
+  {
+   "from": 0,
+   "to": 12,
+   "chords": "dark",
+   "pad": 0.2,
+   "cutoff": [
+    500,
+    900
+   ]
+  },
+  {
+   "from": 12,
+   "to": 22.8,
+   "chords": "dark",
+   "kick": true,
+   "hats": true,
+   "arp": 2,
+   "cutoff": [
+    900,
+    1300
+   ]
+  },
+  {
+   "from": 22.8,
+   "to": 33.9,
+   "chords": "dark",
+   "kick": true,
+   "hats": true,
+   "arp": 4,
+   "bass": true,
+   "cutoff": [
+    1200,
+    3200
+   ],
+   "pad": 0.24
+  },
+  {
+   "from": 36.29,
+   "to": 48.6,
+   "chords": "lift",
+   "kick": true,
+   "hats": true,
+   "arp": 4,
+   "bass": true,
+   "cutoff": [
+    2000,
+    3500
+   ],
+   "pad": 0.24
+  },
+  {
+   "from": 48.6,
+   "to": 52.6,
+   "chords": "resolve",
+   "arp": 2,
+   "cutoff": [
+    2200,
+    1200
+   ]
+  }
+ ],
+ "riser": [
+  33.9,
+  34.97
+ ],
+ "hits": [
+  34.97
+ ],
+ "tail": 52.6
+}

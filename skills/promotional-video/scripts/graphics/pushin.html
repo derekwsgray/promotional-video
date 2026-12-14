@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- Source push-in: a screenshot (article, document) zooms slowly from a full view to one point,
+     with an optional gradient underline and a source line. Opaque.
+       ?src=assets/article.png       the screenshot
+       &fx=502&fy=470&fs=0.78        start: focus point (image px) and scale
+       &tx=450&ty=390&ts=1.95        end: focus point and scale
+       &ux=664&uy=364&uw=186         underline at image px (omit to skip); appears at 65 %
+       &source=CBC News · Nov. 27, 2026
+       &dur=7
+     Find focus points from a still: node render.mjs "pushin.html?…" s.png --still 0 -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; animation: push calc(var(--dur) * 1s) var(--ease) both; }
+  @keyframes push {
+    0%   { transform: translate(960px, 540px) scale(var(--fs)) translate(calc(var(--fx) * -1px), calc(var(--fy) * -1px)); }
+    18%  { transform: translate(960px, 540px) scale(calc(var(--fs) * 1.03)) translate(calc(var(--fx) * -1px), calc(var(--fy) * -1px)); }
+    100% { transform: translate(960px, 500px) scale(var(--ts)) translate(calc(var(--tx) * -1px), calc(var(--ty) * -1px)); }
+  }
+  .shot { display: block; border-radius: 18px; box-shadow: 0 40px 120px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08); }
+  .mark { position: absolute; height: 7px; border-radius: 4px; background: var(--grad); transform-origin: 0 50%; transform: scaleX(0);
+    animation: wipe 0.7s var(--out) forwards; animation-delay: calc(var(--dur) * 0.65s); box-shadow: 0 0 18px rgba(255,61,154,0.7); }
+  .source { position: absolute; left: 64px; bottom: 54px; padding: 12px 24px; border-radius: 999px; background: rgba(10,15,30,0.85);
+    font-size: 26px; font-weight: 600; color: var(--ink); opacity: 0; animation: fade-in 0.6s ease 0.8s forwards; }
+  .source:empty { display: none; }
+  .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(1400px 900px at 50% 50%, transparent 55%, rgba(5,8,18,0.75)); }
+</style></head>
+<body class="dark">
+  <div class="stage"><img class="shot" id="shot"><div class="mark" id="mark"></div></div>
+  <div class="vignette"></div>
+  <div class="source" id="source"></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const n = (k, d) => Number(q.get(k) ?? d);
+  const dur = n('dur', 7);
+  document.body.dataset.duration = dur;
+  const s = document.body.style;
+  s.setProperty('--dur', dur);
+  for (const [k, d] of [['fx', 500], ['fy', 400], ['fs', 0.8], ['tx', 500], ['ty', 400], ['ts', 1.8]]) s.setProperty(`--${k}`, n(k, d));
+  document.getElementById('shot').src = q.get('src') || '';
+  const m = document.getElementById('mark');
+  if (q.get('uw')) Object.assign(m.style, { left: `${n('ux')}px`, top: `${n('uy')}px`, width: `${n('uw')}px` });
+  else m.remove();
+  document.getElementById('source').textContent = q.get('source') || '';
+</script>
+</body></html>

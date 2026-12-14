@@ -1,0 +1,11 @@
+{
+  "name": "derekwsgray-skills",
+  "owner": { "name": "Derek Gray", "url": "https://github.com/derekwsgray" },
+  "plugins": [
+    {
+      "name": "promotional-video",
+      "source": "./",
+      "description": "Direct a short promotional, pitch or demo video of a web app, from brief to final export."
+    }
+  ]
+}
