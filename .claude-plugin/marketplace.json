@@ -1,6 +1,10 @@
 {
   "name": "derekwsgray-skills",
-  "owner": { "name": "Derek Gray", "url": "https://github.com/derekwsgray" },
+  "description": "Derek Gray's agent skills.",
+  "owner": {
+    "name": "Derek Gray",
+    "url": "https://github.com/derekwsgray"
+  },
   "plugins": [
     {
       "name": "promotional-video",
